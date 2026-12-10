@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karigar &amp; Co. | Local Artisan &amp; Handmade Products Marketplace</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Sticky Navigation Bar -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="#home" class="brand">
+        <div class="brand-mark" aria-hidden="true">K</div>
+        <div class="brand-text">
+          <h1>Karigar &amp; Co.</h1>
+          <p>Local Artisan &amp; Handmade Marketplace</p>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#artisans">Artisans</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#orders">Orders</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#orders" class="cart-pill" aria-label="Jump to Cart and Orders">
+          <span>Cart</span>
+          <span class="cart-count" id="navCartCount">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Homepage Hero -->
+    <section id="home" class="hero">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <span class="eyebrow">Authentic Craftsmanship • Direct From Studios</span>
+          <h2>Discover Handcrafted Treasures From Local Master Artisans</h2>
+          <p>
+            Explore small-batch pottery, handwoven textiles, folk paintings, carved woodcraft,
+            and filigree jewellery crafted with heirloom techniques. Every purchase directly
+            supports independent studios.
+          </p>
+          <div class="hero-cta">
+            <a href="#products" class="btn btn-primary">Explore Handmade Products</a>
+            <a href="#artisans" class="btn btn-secondary">Meet Our Artisans</a>
+          </div>
+        </div>
+
+        <div class="hero-stats" aria-label="Marketplace Highlights">
+          <div class="stat-card">
+            <span class="stat-value" id="statArtisans">0</span>
+            <span class="stat-label">Verified Local Artisans</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="statProducts">0</span>
+            <span class="stat-label">Handmade Products</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">5</span>
+            <span class="stat-label">Heritage Categories</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="statDelivery">₹120</span>
+            <span class="stat-label">Flat Predefined Delivery</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Product Categories -->
+    <section id="categories" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Shop by Craft Category</h2>
+            <p>Select a category card to filter matching handmade works below.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="resetCategoryBtn">
+            Show All Categories
+          </button>
+        </div>
+        <div class="categories-flex" id="categoriesContainer" role="list"></div>
+      </div>
+    </section>
+
+    <!-- 3. Artisans Showcase + Registration -->
+    <section id="artisans" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Featured Local Artisans</h2>
+            <p>Click any artisan card to inspect their studio profile, craft lineage, and catalog.</p>
+          </div>
+        </div>
+
+        <!-- Flexbox Artisan Cards -->
+        <div class="artisans-flex" id="artisansContainer"></div>
+
+        <!-- Artisan Registration Form -->
+        <div class="panel" style="margin-top: 2rem;">
+          <h3>Artisan Registration Form</h3>
+          <p class="panel-subtitle">
+            Register a new local craftsperson to list their studio in the marketplace and dropdowns.
+          </p>
+          <form id="artisanForm" novalidate>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="artisanIdInput">Artisan ID *</label>
+                <input
+                  type="text"
+                  id="artisanIdInput"
+                  name="artisanId"
+                  placeholder="e.g. ART-106"
+                  required
+                />
+                <span class="field-hint">Format: ART- followed by 3–4 digits (e.g. ART-106)</span>
+                <span class="field-error" id="artisanIdError"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="artisanNameInput">Artisan Full Name *</label>
+                <input
+                  type="text"
+                  id="artisanNameInput"
+                  name="artisanName"
+                  placeholder="e.g. Kavita Nair"
+                  required
+                />
+                <span class="field-hint">Letters and spaces only (minimum 3 characters)</span>
+                <span class="field-error" id="artisanNameError"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="artisanCategorySelect">Craft Category *</label>
+                <select id="artisanCategorySelect" name="artisanCategory" required>
+                  <option value="">-- Select Craft Category --</option>
+                </select>
+                <span class="field-error" id="artisanCategoryError"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="artisanLocationInput">Studio Location *</label>
+                <input
+                  type="text"
+                  id="artisanLocationInput"
+                  name="artisanLocation"
+                  placeholder="e.g. Jaipur, Rajasthan"
+                  required
+                />
+                <span class="field-error" id="artisanLocationError"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="artisanEmailInput">Email Address *</label>
+                <input
+                  type="email"
+                  id="artisanEmailInput"
+                  name="artisanEmail"
+                  placeholder="e.g. kavita.studio@example.com"
+                  required
+                />
+                <span class="field-error" id="artisanEmailError"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="artisanMobileInput">Mobile Number *</label>
+                <input
+                  type="tel"
+                  id="artisanMobileInput"
+                  name="artisanMobile"
+                  placeholder="e.g. 9876543210"
+                  maxlength="10"
+                  required
+                />
+                <span class="field-hint">10-digit mobile number</span>
+                <span class="field-error" id="artisanMobileError"></span>
+              </div>
+
+              <div class="form-field full">
+                <label for="artisanBioInput">Craft Bio &amp; Heritage Technique *</label>
+                <textarea
+                  id="artisanBioInput"
+                  name="artisanBio"
+                  rows="2"
+                  placeholder="Describe traditional materials, tools, and years of experience..."
+                  required
+                ></textarea>
+                <span class="field-error" id="artisanBioError"></span>
+              </div>
+            </div>
+
+            <div style="margin-top: 1rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+              <button type="submit" class="btn btn-primary">Register Artisan</button>
+              <button type="reset" class="btn btn-secondary">Clear Form</button>
+            </div>
+            <div class="form-feedback" id="artisanFormFeedback" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Products Showcase, Filters, Flexbox Cards & HTML Details Table -->
+    <section id="products" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Handmade Products Catalog</h2>
+            <p>
+              Hover over any product card for craft highlights, click the artisan link for studio details,
+              or filter by category, artisan, and price range.
+            </p>
+          </div>
+          <span id="productResultCount" style="font-weight: 700; color: var(--accent-forest);"></span>
+        </div>
+
+        <!-- Dropdown & Price Range Filter Bar -->
+        <div class="filter-bar" aria-label="Product Filters">
+          <div class="filter-group">
+            <label for="filterCategorySelect">Category Dropdown</label>
+            <select id="filterCategorySelect">
+              <option value="All">All Categories</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filterArtisanSelect">Artisan Dropdown</label>
+            <select id="filterArtisanSelect">
+              <option value="All">All Artisans</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filterPriceTier">Price Range Bracket</label>
+            <select id="filterPriceTier">
+              <option value="all">All Prices</option>
+              <option value="under1500">Under ₹1,500</option>
+              <option value="1500to3000">₹1,500 – ₹3,000</option>
+              <option value="above3000">Above ₹3,000</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filterMaxPriceRange">Max Price Slider</label>
+            <input
+              type="range"
+              id="filterMaxPriceRange"
+              min="500"
+              max="6000"
+              step="100"
+              value="6000"
+            />
+            <div class="price-readout">
+              <span>₹500</span>
+              <span id="maxPriceLabel">Up to ₹6,000</span>
+            </div>
+          </div>
+
+          <div class="filter-group" style="flex: 0 0 auto;">
+            <button type="button" class="btn btn-secondary" id="clearFiltersBtn">Reset Filters</button>
+          </div>
+        </div>
+
+        <!-- Flexbox Product Cards -->
+        <div class="products-flex" id="productsContainer"></div>
+
+        <!-- HTML Table for Product Details -->
+        <div class="table-wrapper">
+          <div class="table-header-bar">
+            <h3>Product Details Specification Table</h3>
+            <span style="font-size: 0.85rem; color: var(--ink-secondary);">
+              Live inventory synchronized with cart &amp; filters
+            </span>
+          </div>
+          <table class="product-table">
+            <thead>
+              <tr>
+                <th>Product ID</th>
+                <th>Product Name</th>
+                <th>Category</th>
+                <th>Artisan</th>
+                <th>Material</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="productTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Customer Registration, Cart, Order Summary & Confirmation -->
+    <section id="orders" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Shopping Cart, Customer Registration &amp; Orders</h2>
+            <p>
+              Manage cart items, inspect dynamic delivery charges, and submit a validated customer order.
+            </p>
+          </div>
+        </div>
+
+        <div class="split-layout">
+          <!-- Left Panel: Shopping Cart & Dynamic Order Summary -->
+          <div class="panel">
+            <h3>Shopping Cart &amp; Order Summary</h3>
+            <p class="panel-subtitle">
+              Predefined delivery charge of <strong>₹120</strong> applies whenever items are in your cart.
+            </p>
+
+            <div class="cart-items-list" id="cartItemsContainer"></div>
+
+            <div class="summary-totals" id="orderSummaryBox">
+              <div class="summary-line">
+                <span>Total Items</span>
+                <strong id="summaryItemCount">0</strong>
+              </div>
+              <div class="summary-line">
+                <span>Cart Subtotal</span>
+                <strong id="summarySubtotal">₹0</strong>
+              </div>
+              <div class="summary-line">
+                <span>Predefined Delivery Charge</span>
+                <strong id="summaryDelivery">₹0</strong>
+              </div>
+              <div class="summary-line grand-total">
+                <span>Grand Total</span>
+                <span id="summaryGrandTotal">₹0</span>
+              </div>
+            </div>
+
+            <div style="margin-top: 1rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+              <button type="button" class="btn btn-danger-outline btn-sm" id="clearCartBtn">
+                Clear Cart
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Panel: Customer Registration & Product Order Form -->
+          <div class="panel">
+            <h3>Customer Registration &amp; Product Order Form</h3>
+            <p class="panel-subtitle">
+              Optionally pick a product below to add directly, or check out your current cart.
+            </p>
+
+            <form id="orderForm" novalidate>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="customerNameInput">Customer Full Name *</label>
+                  <input
+                    type="text"
+                    id="customerNameInput"
+                    name="customerName"
+                    placeholder="e.g. Aarav Sharma"
+                    required
+                  />
+                  <span class="field-error" id="customerNameError"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="customerEmailInput">Customer Email *</label>
+                  <input
+                    type="email"
+                    id="customerEmailInput"
+                    name="customerEmail"
+                    placeholder="e.g. aarav@example.com"
+                    required
+                  />
+                  <span class="field-error" id="customerEmailError"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="customerMobileInput">Mobile Number *</label>
+                  <input
+                    type="tel"
+                    id="customerMobileInput"
+                    name="customerMobile"
+                    placeholder="e.g. 9876543210"
+                    maxlength="10"
+                    required
+                  />
+                  <span class="field-hint">10-digit mobile number</span>
+                  <span class="field-error" id="customerMobileError"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="customerAddressInput">Delivery City &amp; Address *</label>
+                  <input
+                    type="text"
+                    id="customerAddressInput"
+                    name="customerAddress"
+                    placeholder="e.g. 42 MG Road, Bengaluru"
+                    required
+                  />
+                  <span class="field-error" id="customerAddressError"></span>
+                </div>
+
+                <!-- Category, Artisan & Product Dropdown Selection -->
+                <div class="form-field">
+                  <label for="orderCategorySelect">Select Category (Dropdown)</label>
+                  <select id="orderCategorySelect" name="orderCategory">
+                    <option value="All">All Categories</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="orderArtisanSelect">Select Artisan (Dropdown)</label>
+                  <select id="orderArtisanSelect" name="orderArtisan">
+                    <option value="All">All Artisans</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="orderProductSelect">Quick-Add Product</label>
+                  <select id="orderProductSelect" name="orderProduct">
+                    <option value="">-- Optional: Pick Product to Add --</option>
+                  </select>
+                </div>
+
+                <div class="form-field" style="flex: 0 1 110px;">
+                  <label for="orderQuantityInput">Qty</label>
+                  <input
+                    type="number"
+                    id="orderQuantityInput"
+                    name="orderQuantity"
+                    min="1"
+                    max="10"
+                    value="1"
+                  />
+                </div>
+              </div>
+
+              <div style="margin-top: 1rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                <button type="button" class="btn btn-secondary" id="quickAddToCartBtn">
+                  + Add Selected Product to Cart
+                </button>
+                <button type="submit" class="btn btn-primary">
+                  Place Sample Order
+                </button>
+              </div>
+              <div class="form-feedback" id="orderFormFeedback" role="status"></div>
+            </form>
+
+            <!-- Dynamic Sample Order Confirmation Container -->
+            <div class="order-confirmation-card" id="orderConfirmationCard" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Artisan Details Modal (Click Event Target) -->
+  <div class="modal-backdrop" id="artisanModal" role="dialog" aria-modal="true" aria-labelledby="modalArtisanName">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeArtisanModalBtn" aria-label="Close modal">&times;</button>
+      <span class="artisan-id-badge" id="modalArtisanId"></span>
+      <h2 id="modalArtisanName" style="margin: 0.25rem 0; font-family: var(--font-serif);"></h2>
+      <p id="modalArtisanMeta" style="margin: 0 0 0.9rem; color: var(--ink-secondary); font-weight: 600;"></p>
+      <p id="modalArtisanBio" style="margin: 0 0 1rem;"></p>
+      <div style="font-size: 0.88rem; color: var(--ink-secondary); margin-bottom: 1rem;">
+        <strong>Contact:</strong> <span id="modalArtisanContact"></span>
+      </div>
+      <h3 style="margin: 0 0 0.5rem; font-family: var(--font-serif); font-size: 1.1rem;">
+        Handmade Products by This Artisan
+      </h3>
+      <div class="modal-products-list" id="modalArtisanProducts"></div>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div class="toast" id="toastBanner" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-flex">
+      <div>
+        <strong>Karigar &amp; Co.</strong> — Local Artisan &amp; Handmade Products Marketplace
+      </div>
+      <div>
+        Direct from Independent Local Craft Studios
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

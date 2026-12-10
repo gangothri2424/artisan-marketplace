@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/css" href="xml-styles.css"?>
+<!DOCTYPE products SYSTEM "products.dtd">
+<products>
+  <product id="PRD-201" artisanRef="ART-101">
+    <title>Terracotta Water Carafe Set</title>
+    <category>Pottery</category>
+    <material>River Clay &amp; Mineral Slip</material>
+    <price currency="INR">1150</price>
+    <stock>14</stock>
+  </product>
+  <product id="PRD-202" artisanRef="ART-101">
+    <title>Jaipur Blue Glazed Planter</title>
+    <category>Pottery</category>
+    <material>Quartz Stoneware</material>
+    <price currency="INR">1650</price>
+    <stock>8</stock>
+  </product>
+  <product id="PRD-203" artisanRef="ART-102">
+    <title>Indigo Ikat Handloom Throw</title>
+    <category>Textiles</category>
+    <material>100% Organic Cotton</material>
+    <price currency="INR">2450</price>
+    <stock>11</stock>
+  </product>
+  <product id="PRD-204" artisanRef="ART-102">
+    <title>Dabu Block-Print Table Runner</title>
+    <category>Textiles</category>
+    <material>Unbleached Khadi Linen</material>
+    <price currency="INR">980</price>
+    <stock>18</stock>
+  </product>
+  <product id="PRD-205" artisanRef="ART-103">
+    <title>Tree of Life Folk Scroll</title>
+    <category>Paintings</category>
+    <material>Treated Cotton Canvas</material>
+    <price currency="INR">3400</price>
+    <stock>5</stock>
+  </product>
+  <product id="PRD-206" artisanRef="ART-103">
+    <title>Miniature Bird Triptych Frame</title>
+    <category>Paintings</category>
+    <material>Handmade Rag Paper</material>
+    <price currency="INR">1450</price>
+    <stock>9</stock>
+  </product>
+  <product id="PRD-207" artisanRef="ART-104">
+    <title>Carved Sheesham Serving Tray</title>
+    <category>Woodcraft</category>
+    <material>Seasoned Rosewood</material>
+    <price currency="INR">1850</price>
+    <stock>10</stock>
+  </product>
+  <product id="PRD-208" artisanRef="ART-104">
+    <title>Turned Walnut Spice Box</title>
+    <category>Woodcraft</category>
+    <material>Kashmiri Walnut Wood</material>
+    <price currency="INR">2200</price>
+    <stock>7</stock>
+  </product>
+  <product id="PRD-209" artisanRef="ART-105">
+    <title>Tarakasi Silver Filigree Drops</title>
+    <category>Jewellery</category>
+    <material>925 Sterling Silver</material>
+    <price currency="INR">2750</price>
+    <stock>12</stock>
+  </product>
+  <product id="PRD-210" artisanRef="ART-105">
+    <title>Dokra Brass Sun Pendant</title>
+    <category>Jewellery</category>
+    <material>Cast Brass &amp; Cotton Cord</material>
+    <price currency="INR">890</price>
+    <stock>16</stock>
+  </product>
+</products>

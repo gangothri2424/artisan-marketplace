@@ -1,0 +1,211 @@
+/* ==========================================================================
+   CSS Stylesheet for Displaying XML Marketplace Records
+   ========================================================================== */
+
+artisans,
+products,
+orders {
+  display: block;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: #faf6f0;
+  color: #231d19;
+  padding: 28px 5%;
+  line-height: 1.55;
+}
+
+artisans::before {
+  content: "Karigar & Co. — Registered Artisans (XML + DTD)";
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: #b85032;
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #e2d6c5;
+}
+
+products::before {
+  content: "Karigar & Co. — Handmade Products Catalog (XML + DTD)";
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: #23423d;
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #e2d6c5;
+}
+
+orders::before {
+  content: "Karigar & Co. — Customer Orders Registry (XML + DTD)";
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: #7c4a2d;
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #e2d6c5;
+}
+
+artisan,
+product,
+order {
+  display: block;
+  background: #ffffff;
+  border: 1px solid #dfd2c0;
+  border-left: 5px solid #b85032;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 3px 10px rgba(35, 29, 25, 0.06);
+}
+
+product {
+  border-left-color: #23423d;
+}
+
+order {
+  border-left-color: #c58f36;
+}
+
+artisan::before {
+  content: "Artisan ID: " attr(id);
+  display: inline-block;
+  background: #e6efed;
+  color: #23423d;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+product::before {
+  content: "Product ID: " attr(id) "  |  Artisan: " attr(artisanRef);
+  display: inline-block;
+  background: #f9ebe6;
+  color: #943b22;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+order::before {
+  content: "Order ID: " attr(id) "  |  Date: " attr(date);
+  display: inline-block;
+  background: #f5ebd6;
+  color: #6b4b12;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+name,
+title {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: #231d19;
+}
+
+category,
+location,
+email,
+mobile,
+bio,
+material,
+price,
+stock,
+address,
+subtotal,
+deliveryCharge,
+grandTotal {
+  display: block;
+  font-size: 14px;
+  color: #4a4038;
+  margin: 3px 0;
+}
+
+category::before { content: "Category: "; font-weight: 700; }
+location::before { content: "Studio Location: "; font-weight: 700; }
+email::before { content: "Email: "; font-weight: 700; }
+mobile::before { content: "Mobile: "; font-weight: 700; }
+bio::before { content: "Bio: "; font-weight: 700; }
+material::before { content: "Material: "; font-weight: 700; }
+price::before { content: "Price (" attr(currency) "): ₹"; font-weight: 700; }
+stock::before { content: "Available Stock: "; font-weight: 700; }
+address::before { content: "Delivery Address: "; font-weight: 700; }
+subtotal::before { content: "Subtotal: ₹"; font-weight: 700; }
+deliveryCharge::before { content: "Predefined Delivery Charge: ₹"; font-weight: 700; }
+grandTotal::before {
+  content: "Grand Total: ₹";
+  font-weight: 700;
+  color: #256d4a;
+}
+
+grandTotal {
+  font-size: 16px;
+  font-weight: 700;
+  color: #256d4a;
+  margin-top: 6px;
+}
+
+customer,
+items {
+  display: block;
+  background: #faf6f0;
+  border: 1px dashed #cbbba4;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 8px 0;
+}
+
+customer::before {
+  content: "Customer Details";
+  display: block;
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  color: #5f5349;
+  margin-bottom: 4px;
+}
+
+items::before {
+  content: "Ordered Items";
+  display: block;
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  color: #5f5349;
+  margin-bottom: 6px;
+}
+
+item {
+  display: block;
+  padding: 4px 0;
+  border-bottom: 1px solid #e6dac9;
+}
+
+item:last-child {
+  border-bottom: none;
+}
+
+productName,
+quantity,
+unitPrice {
+  display: inline-block;
+  margin-right: 14px;
+  font-size: 14px;
+}
+
+productName { font-weight: 700; }
+quantity::before { content: "Qty: "; }
+unitPrice::before { content: "Unit Price: ₹"; }

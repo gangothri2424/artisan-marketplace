@@ -1,0 +1,9 @@
+<!ELEMENT artisans (artisan+)>
+<!ELEMENT artisan (name, category, location, email, mobile, bio)>
+<!ATTLIST artisan id ID #REQUIRED>
+<!ELEMENT name (#PCDATA)>
+<!ELEMENT category (#PCDATA)>
+<!ELEMENT location (#PCDATA)>
+<!ELEMENT email (#PCDATA)>
+<!ELEMENT mobile (#PCDATA)>
+<!ELEMENT bio (#PCDATA)>

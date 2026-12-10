@@ -1,0 +1,11 @@
+<!ELEMENT products (product+)>
+<!ELEMENT product (title, category, material, price, stock)>
+<!ATTLIST product
+  id ID #REQUIRED
+  artisanRef CDATA #REQUIRED>
+<!ELEMENT title (#PCDATA)>
+<!ELEMENT category (#PCDATA)>
+<!ELEMENT material (#PCDATA)>
+<!ELEMENT price (#PCDATA)>
+<!ATTLIST price currency CDATA #REQUIRED>
+<!ELEMENT stock (#PCDATA)>

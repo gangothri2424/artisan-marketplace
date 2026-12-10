@@ -1,0 +1,19 @@
+<!ELEMENT orders (order+)>
+<!ELEMENT order (customer, items, subtotal, deliveryCharge, grandTotal)>
+<!ATTLIST order
+  id ID #REQUIRED
+  date CDATA #REQUIRED>
+<!ELEMENT customer (name, email, mobile, address)>
+<!ELEMENT name (#PCDATA)>
+<!ELEMENT email (#PCDATA)>
+<!ELEMENT mobile (#PCDATA)>
+<!ELEMENT address (#PCDATA)>
+<!ELEMENT items (item+)>
+<!ELEMENT item (productName, quantity, unitPrice)>
+<!ATTLIST item productRef CDATA #REQUIRED>
+<!ELEMENT productName (#PCDATA)>
+<!ELEMENT quantity (#PCDATA)>
+<!ELEMENT unitPrice (#PCDATA)>
+<!ELEMENT subtotal (#PCDATA)>
+<!ELEMENT deliveryCharge (#PCDATA)>
+<!ELEMENT grandTotal (#PCDATA)>

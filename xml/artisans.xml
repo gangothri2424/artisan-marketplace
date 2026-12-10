@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/css" href="xml-styles.css"?>
+<!DOCTYPE artisans SYSTEM "artisans.dtd">
+<artisans>
+  <artisan id="ART-101">
+    <name>Meera Kumari</name>
+    <category>Pottery</category>
+    <location>Jaipur, Rajasthan</location>
+    <email>meera.clay@karigar.example</email>
+    <mobile>9820112233</mobile>
+    <bio>Third-generation studio potter crafting quartz-glazed Jaipur blue pottery and wood-fired terracotta tableware.</bio>
+  </artisan>
+  <artisan id="ART-102">
+    <name>Raghavendra Rao</name>
+    <category>Textiles</category>
+    <location>Pochampally, Telangana</location>
+    <email>raghav.loom@karigar.example</email>
+    <mobile>9845098765</mobile>
+    <bio>Master pit-loom weaver specializing in double-ikat cottons and indigo vegetable-dyed stoles.</bio>
+  </artisan>
+  <artisan id="ART-103">
+    <name>Ananya Sen</name>
+    <category>Paintings</category>
+    <location>Raghurajpur, Odisha</location>
+    <email>ananya.brush@karigar.example</email>
+    <mobile>9731245678</mobile>
+    <bio>Folk scroll painter working with handmade tamarind-seed canvas and stone-ground natural pigments.</bio>
+  </artisan>
+  <artisan id="ART-104">
+    <name>Farhan Siddiqui</name>
+    <category>Woodcraft</category>
+    <location>Saharanpur, Uttar Pradesh</location>
+    <email>farhan.carve@karigar.example</email>
+    <mobile>9910334455</mobile>
+    <bio>Fine woodcarver shaping sustainably seasoned sheesham and walnut into lattice trays and turned bowls.</bio>
+  </artisan>
+  <artisan id="ART-105">
+    <name>Lakshmi Devi</name>
+    <category>Jewellery</category>
+    <location>Cuttack, Odisha</location>
+    <email>lakshmi.silver@karigar.example</email>
+    <mobile>9437055667</mobile>
+    <bio>Tarakasi silver filigree and lost-wax dokra artisan crafting heirloom lightweight ornaments.</bio>
+  </artisan>
+</artisans>

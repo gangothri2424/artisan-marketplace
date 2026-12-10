@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/css" href="xml-styles.css"?>
+<!DOCTYPE orders SYSTEM "orders.dtd">
+<orders>
+  <order id="ORD-2026-1001" date="2026-12-05">
+    <customer>
+      <name>Priya Menon</name>
+      <email>priya.menon@example.com</email>
+      <mobile>9811223344</mobile>
+      <address>14 Indiranagar, Bengaluru</address>
+    </customer>
+    <items>
+      <item productRef="PRD-201">
+        <productName>Terracotta Water Carafe Set</productName>
+        <quantity>1</quantity>
+        <unitPrice>1150</unitPrice>
+      </item>
+      <item productRef="PRD-204">
+        <productName>Dabu Block-Print Table Runner</productName>
+        <quantity>1</quantity>
+        <unitPrice>980</unitPrice>
+      </item>
+    </items>
+    <subtotal>2130</subtotal>
+    <deliveryCharge>120</deliveryCharge>
+    <grandTotal>2250</grandTotal>
+  </order>
+</orders>
